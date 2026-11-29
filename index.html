@@ -11,7 +11,7 @@
 :root[data-theme="dark"]{--bg:#141225;--card:#1e1b3a;--ink:#eeeaff;--mut:#a59fcc;--vio:#9d86ff;--code:#0e0c1d;--ln:#35305c;--hl:#5a4d10}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}`
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #app{max-width:680px;margin:0 auto;padding:18px 16px 60px}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
 h1{font-size:34px;font-weight:800}h2{font-size:27px;font-weight:800}h3{font-size:17px;font-weight:600;color:var(--mut)}
@@ -45,6 +45,7 @@ pre{background:var(--code);color:#eceaff;border-radius:14px;padding:16px;margin:
 .res{font:800 44px "Bricolage Grotesque",sans-serif}
 .w{border-top:1px solid var(--ln);padding:10px 0}
 :focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.lg{padding-left:0;list-style:none;margin:8px 0}.lg li{padding:9px 0;border-bottom:1px solid var(--ln)}.lg code{font:500 14px "JetBrains Mono",monospace;background:var(--cf);color:#2a2050;padding:1px 6px;border-radius:5px}details{margin-top:22px}summary{cursor:pointer;font-weight:600;color:var(--vio);padding:10px 0}
 </style>
 </head>
 <body>
@@ -191,6 +192,51 @@ int t = «Car.twice(4)|static метод – през името на класа
 q:[{q:'Къде се вижда <code>private</code> променлива?',o:['навсякъде','само в същия клас','само в main','в същия пакет'],a:1,e:'Private = скрито за другите класове.'},
 {q:'Как викаш static метод <code>twice</code> от клас Car?',o:['new Car().twice','Car.twice(4)','twice.Car(4)','Car->twice(4)'],a:1,e:'Static метод принадлежи на класа, затова <code>Клас.метод()</code>.'}]}
 ];
+T.unshift({t:'Как се чете код',s:'Преди темите: така изглежда една Java програма. Имената като i, u, v, x, n са просто имена на променливи – измисляш ги ти. Важното е какво има вдясно от тях.',w:'java_syntax.asp',
+c:`«public class Main|клас – „кутията“, в която стои цялата програма. Main е име, избираш го ти» {
+  «public static void main(String[] args)|оттук тръгва програмата. Винаги се пише точно така» {
+    int «u|u е САМО име. Можеше да е broi, x или v. Компютърът не се интересува» = 5«;|точка и запетая – краят на всяка команда»
+    int v = 3;
+    System.out.println(u + v);   «// 8|// започва коментар – за хората, не се изпълнява»
+  «}|затваря main»
+«}|затваря класа»`,
+q:[{q:'Какво значи <code>u</code> в <code>int u = 5;</code>?',o:['специална команда на Java','име на променлива, избрано от програмиста','тип данни','цикъл'],a:1,e:'u, i, x, n, v са просто имена. Може да ги кръстиш както искаш, стига да са смислени и без интервали.'},
+{q:'С какво завършва почти всяка команда в Java?',o:[':','.',';',','],a:2,e:'Точка и запетая показва, че командата е приключила.'}]});
+const X={
+'println':`int u = 4;
+int v = 6;
+System.out.println(«u + v|събира стойностите на u и v: 4 + 6»);   «// 10|това излиза на екрана»
+System.out.println(«"u + v"|в кавички е ТЕКСТ – печата се буквално»);   // u + v
+System.out.println(«"Сума: " + u|текст + число се залепват»);   // Сума: 4`,
+'Scanner':`Scanner read = new Scanner(System.in);
+System.out.print("Въведи две числа: ");
+int u = «read.nextInt()|чете първото число. Програмата чака потребителят да напише и натисне Enter»;
+int v = read.nextInt();
+System.out.println(«u * v|умножение»);   «// при вход 3 и 4 печата 12|примерен резултат»`,
+'for цикъл':`int sum = 0;
+for (int «i|брояч – име по традиция. Може и j, k, x» = 1; i <= 4; i++) {
+  «sum += i;|съкратено за sum = sum + i»
+}
+System.out.println(sum);   «// 10|1+2+3+4 = 10»`,
+'Масиви':`int[] nums = {4, 7, 1};
+int max = «nums[0]|започваме с първия елемент»;
+for (int i = 1; i < nums.length; i++) {
+  if («nums[i] > max|ако текущият е по-голям от досегашния най-голям») {
+    max = nums[i];   «// запомняме го|max винаги пази най-големия до момента»
+  }
+}
+System.out.println(max);   // 7`,
+'String':`String w = "Java";
+for (int i = 0; i < «w.length()|4 символа»; i++) {
+  System.out.print(«w.charAt(i)|взима символа на индекс i»);   «// Java|печата се по един символ»
+}`,
+'static методи, void, return':`public static int «max|име на метода»(int a, int b) {
+  return «a > b ? a : b|троичен оператор: ако a е по-голямо, връща a, иначе b»;
+}
+// в main:
+System.out.println(max(3, 8));   «// 8|викаме метода и печатаме върнатото»`
+};
+const leg=c=>'<h3>Какво значи всичко</h3><ul class="lg">'+[...c.matchAll(/«(.+?)\|(.+?)»/g)].map(m=>`<li><code>${m[1]}</code> – ${m[2]}</li>`).join('')+'</ul>';
 const traps=['<code>==</code> за текст не работи – ползвай <code>.equals()</code>','Индексите започват от 0, последният е <code>length - 1</code>','<code>7 / 2</code> при int дава 3, не 3.5','След <code>nextInt()</code> един <code>nextLine()</code> чете празен ред','Забравен <code>break</code> в switch и забравено <code>i++</code> в while'];
 const $=s=>document.querySelector(s),app=$('#app');
 let P={};try{P=JSON.parse(localStorage.getItem('jp')||'{}')}catch(e){}
@@ -219,16 +265,17 @@ function quiz(qs,title,key){
 const ALL=T.flatMap(t=>t.q);
 function home(){
   const d=T.filter((t,i)=>P[i]===2).length;
-  app.innerHTML=`<h1>Java за контролната</h1><p class="sub">Посочи или натисни подчертана част от кода – излиза обяснение. След всяка тема има 2 въпроса. Разполагаш с 1 час и 10 минути на теста, затова тук всичко е кратко.</p>
+  app.innerHTML=`<h1>Java за контролната</h1><p class="sub">Във всяка тема има код, а под него е обяснено какво значи всяко парче от него. Не е нужно да отговаряш на нищо – въпросите са само по желание, в края на темата.</p>
   <div class="bar"><i style="width:${d/T.length*100}%"></i></div><p class="sub" style="margin-top:-12px">Готови теми: ${d} от ${T.length}</p>
-  <a class="btn" href="#test">Мини тест – 15 въпроса от всички теми</a>
+  <a class="btn g" href="#test">Мини тест по желание – 15 въпроса</a>
   <div style="margin-top:14px">${T.map((t,i)=>`<a class="row" href="#t-${i}"><span>${t.t}</span>${P[i]===2?'<b>✓</b>':P[i]?'<small>почти</small>':''}</a>`).join('')}</div>
   <div class="traps"><h3 style="color:var(--ink)">5 капана, на които се хващат всички</h3><ol>${traps.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
 }
 function topic(i){
-  const t=T[i];
-  app.innerHTML=`<a class="back" href="#home">‹ Всички теми</a><h2>${t.t}</h2><p>${t.s}</p><pre>${code(t.c)}</pre><div id="tip">Натисни или посочи подчертана част от кода.</div><div id="qz"></div>
-  <div class="nav">${i>0?`<a class="btn g" href="#t-${i-1}">‹ Назад</a>`:''}${i<T.length-1?`<a class="btn" href="#t-${i+1}">Напред ›</a>`:'<a class="btn" href="#test">Към мини теста</a>'}</div>
+  const t=T[i],x=X[t.t];
+  app.innerHTML=`<a class="back" href="#home">‹ Всички теми</a><h2>${t.t}</h2><p>${t.s}</p><pre>${code(t.c)}</pre><div id="tip">Всичко е обяснено по-долу. Ако искаш, натисни и подчертана част.</div>${leg(t.c)}${x?`<h3 style="margin-top:22px">Още един пример</h3><pre>${code(x)}</pre>${leg(x)}`:''}
+  <details><summary>Провери се – по желание</summary><div id="qz"></div></details>
+  <div class="nav">${i>0?`<a class="btn g" href="#t-${i-1}">‹ Назад</a>`:''}${i<T.length-1?`<a class="btn" href="#t-${i+1}">Напред ›</a>`:'<a class="btn" href="#home">Към темите</a>'}</div>
   <p style="margin-top:16px"><a href="${W+t.w}" target="_blank" rel="noopener">Още по темата в W3Schools</a></p>`;
   $('#qz').appendChild(quiz(shuf(t.q),'Провери се',i));
 }
