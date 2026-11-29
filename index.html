@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Java за контролната</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#f3f1fa;--card:#fff;--ink:#1d1a33;--mut:#6a6685;--vio:#5b3fd9;--ok:#13a77f;--bad:#e5484d;--hl:#ffe27a;--code:#1e1b3a;--cf:#e9e6ff;--ln:#dcd7f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141225;--card:#1e1b3a;--ink:#eeeaff;--mut:#a59fcc;--vio:#9d86ff;--code:#0e0c1d;--ln:#35305c;--hl:#5a4d10}}
+:root[data-theme="dark"]{--bg:#141225;--card:#1e1b3a;--ink:#eeeaff;--mut:#a59fcc;--vio:#9d86ff;--code:#0e0c1d;--ln:#35305c;--hl:#5a4d10}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}`
+#app{max-width:680px;margin:0 auto;padding:18px 16px 60px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:34px;font-weight:800}h2{font-size:27px;font-weight:800}h3{font-size:17px;font-weight:600;color:var(--mut)}
+p{margin:.6em 0}
+a{color:var(--vio)}
+.sub{color:var(--mut);margin:8px 0 18px}
+.bar{height:10px;background:var(--ln);border-radius:9px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:600 17px "Bricolage Grotesque",system-ui,sans-serif;background:var(--vio);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+.btn.g{background:var(--card);color:var(--vio);border:2px solid var(--vio)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;border-bottom:1px solid var(--ln);color:var(--ink);text-decoration:none;font-weight:600}
+.row small{color:var(--mut);font-weight:400;display:block}
+.row b{color:var(--ok);font-size:20px}
+.traps{background:var(--card);border-radius:14px;padding:14px 18px;margin:20px 0}
+.traps li{margin:6px 0}
+pre{background:var(--code);color:#eceaff;border-radius:14px;padding:16px;margin:14px 0 0;overflow-x:auto;font:500 14.5px/1.9 "JetBrains Mono",ui-monospace,Menlo,monospace;white-space:pre}
+.k{border-bottom:2px dotted #ffd84d;cursor:pointer;padding:1px 0}
+.k.on,.k:hover{background:#ffd84d;color:#1d1a33;border-radius:3px}
+#tip{position:sticky;bottom:10px;background:var(--hl);color:var(--ink);border-radius:12px;padding:12px 14px;margin:8px 0 22px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:5}
+.quiz{background:var(--card);border-radius:16px;padding:18px;margin:12px 0}
+.q{font-weight:600;font-size:18px}
+.q code,.fb code{font:500 14.5px "JetBrains Mono",monospace;background:var(--cf);color:#2a2050;padding:1px 6px;border-radius:5px}
+.o{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:2px solid var(--ln);background:transparent;color:var(--ink);border-radius:12px;font:500 15px "JetBrains Mono",monospace;cursor:pointer}
+.o:hover{border-color:var(--vio)}
+.o.ok{border-color:var(--ok);background:rgba(19,167,127,.15)}
+.o.bad{border-color:var(--bad);background:rgba(229,72,77,.13)}
+.fb{margin-top:10px}
+.nav{display:flex;gap:10px;margin-top:18px}
+.nav .btn{font-size:15px;padding:12px}
+.back{display:inline-block;margin-bottom:12px;color:var(--mut);text-decoration:none;font-weight:600}
+.res{font:800 44px "Bricolage Grotesque",sans-serif}
+.w{border-top:1px solid var(--ln);padding:10px 0}
+:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const W='https://www.w3schools.com/java/';
+const T=[
+{t:'Променливи',s:'Променливата е кутия с име и тип. Типът се пише само веднъж – при създаването.',w:'java_variables.asp',
+c:`«int|тип: цяло число» «age|име на променливата» = «18|стойност, която влиза в кутията»;
+«String|тип за текст – с главна S!» name = «"Сиси"|текстът е винаги в двойни кавички»;
+age = age + 1;   «// вече е 19|коментар – компилаторът го пропуска»`,
+q:[{q:'Кой ред е правилен?',o:['int x = 5;','x int = 5;','Int x = 5','int x == 5;'],a:0,e:'Първо типът, после името, после <code>=</code> и стойност. <code>==</code> е за сравнение, не за присвояване.'},
+{q:'<code>int a = 3; a = a + 2;</code> Колко е a?',o:['3','32','5','грешка'],a:2,e:'a = 3 + 2 = 5. Новата стойност замества старата.'}]},
+{t:'println',s:'print пише на същия ред, println – и минава на нов ред.',w:'java_output.asp',
+c:`«System.out.println|печата и слиза на нов ред»(«"Здрасти"|текст в кавички»);
+System.out.«print|печата БЕЗ нов ред»("A");
+System.out.println(«"Сума: " + 5|+ залепя текст и число → Сума: 5»);
+System.out.println(«2 + 3|две числа се събират → 5»);`,
+q:[{q:'Какво печата <code>System.out.println("a" + 1 + 2);</code>?',o:['a3','a12','3a','грешка'],a:1,e:'Започва се с текст, така че всичко след него се лепи като текст: a, после 1, после 2 → a12.'},
+{q:'Каква е разликата между print и println?',o:['няма разлика','println слиза на нов ред','print е по-бърз','println е само за числа'],a:1,e:'println = print + нов ред накрая.'}]},
+{t:'Scanner',s:'Scanner чете това, което потребителят пише. Внимание: след nextInt() остава „Enter“ в буфера и следващият nextLine() ще прочете празен ред!',w:'java_user_input.asp',
+c:`«import java.util.Scanner;|без този ред Scanner не се намира»
+
+«Scanner|клас за четене от клавиатурата» read = new Scanner(«System.in|източникът е клавиатурата»);
+int n = «read.nextInt()|чете цяло число»;
+double d = «read.nextDouble()|чете десетично число»;
+String w = «read.next()|чете една дума»;
+String s = «read.nextLine()|чете цял ред, с интервалите»;`,
+q:[{q:'Кое чете цял ред текст?',o:['nextInt()','next()','nextLine()','nextDouble()'],a:2,e:'nextLine() взима всичко до края на реда.'},
+{q:'Какво трябва да е най-горе във файла, за да работи Scanner?',o:['import java.util.Scanner;','import java.Scanner;','using Scanner;','include Scanner'],a:0,e:'Scanner е в пакета java.util.'}]},
+{t:'Типове: int, double, char',s:'Всеки тип пази различен вид данни. char е САМО един символ и е в единични кавички.',w:'java_data_types.asp',
+c:`«int|цели числа: 5, -3» a = 7;
+«double|десетични: 3.14» b = 2.5;
+«char|ЕДИН символ» c = «'A'|единични кавички за char»;
+«boolean|само true или false» ok = true;
+int r = 7 «/|int / int дава цяло число: 7/2 = 3, не 3.5!» 2;`,
+q:[{q:'Колко е <code>7 / 2</code> когато и двете са int?',o:['3.5','3','4','3.0'],a:1,e:'Целочислено деление – дробната част се отрязва. За 3.5 поне едното число трябва да е double: <code>7 / 2.0</code>.'},
+{q:'Кое е валидна char променлива?',o:['char c = "a";','char c = \'a\';','char c = ab;','char c = \'ab\';'],a:1,e:'char = един символ в единични кавички.'}]},
+{t:'Math функции',s:'Готови математически помощници. Повечето връщат double.',w:'java_math.asp',
+c:`Math.«sqrt|корен квадратен»(16);     «// 4.0|връща double, затова има .0»
+Math.«pow|степен: основа, показател»(2, 3);    // 8.0
+Math.«abs|модул – маха минуса»(-5);     // 5
+Math.«max|по-голямото от двете»(3, 9);    // 9
+Math.«round|закръгля до най-близкото цяло»(2.6);  // 3
+int o = 10 «%|остатък от деление»  3;   // 1`,
+q:[{q:'Колко е <code>10 % 3</code>?',o:['3','1','0','3.33'],a:1,e:'10 = 3·3 + 1, остатъкът е 1. С % се проверява четност: <code>x % 2 == 0</code>.'},
+{q:'Какво връща <code>Math.pow(2, 3)</code>?',o:['6','9','8.0','5'],a:2,e:'2 на трета степен = 8, като double → 8.0.'}]},
+{t:'if / else',s:'Програмата избира път според условие. Условието е винаги true или false.',w:'java_conditions.asp',
+c:`if («x > 0|условие – дава true или false») {
+  System.out.println("плюс");   «// само ако е true|изпълнява се само при true»
+} «else if|проверява се само ако горното е false» (x «==|сравнение. Едно = е присвояване!» 0) {
+  System.out.println("нула");
+} «else|всичко останало – без условие» {
+  System.out.println("минус");
+}`,
+q:[{q:'Кой оператор СРАВНЯВА две числа?',o:['=','==','=>','!='],a:1,e:'<code>==</code> сравнява, <code>=</code> присвоява.'},
+{q:'<code>int x = 10; if (x > 5) print("A"); else if (x > 8) print("B"); else print("C");</code> Какво се печата?',o:['A','B','AB','C'],a:0,e:'Първото вярно условие печели (10 > 5) и останалите ветки се прескачат. Печата само A.'}]},
+{t:'Троичен оператор',s:'Съкратен if/else, който връща стойност. Четеш го: „ако условие ? това : иначе онова“.',w:'java_conditions_shorthand.asp',
+c:`int age = 20;
+String s = «age >= 18|условие»  «?|ако е true – взима лявото»  «"възрастен"|резултат при true»  «:|иначе»  «"малолетен"|резултат при false»;`,
+q:[{q:'<code>int a = 4; String r = (a % 2 == 0) ? "чет" : "нечет";</code> Какво е r?',o:['чет','нечет','4','грешка'],a:0,e:'4 % 2 е 0, условието е true → взема се първото: „чет“.'},
+{q:'За какво служи <code>? :</code>?',o:['за цикъл','за кратко if/else, което връща стойност','за масиви','за четене от клавиатура'],a:1,e:'Заменя if/else, когато трябва само да се избере стойност.'}]},
+{t:'switch',s:'Удобен вместо дълъг ред от else if, когато сравняваш една променлива с конкретни стойности.',w:'java_switch.asp',
+c:`switch («day|стойността, която се сравнява») {
+  «case 1:|ако day е равно на 1»
+    System.out.println("Пон");
+    «break;|спира. Без него изпълнението „пада“ в следващия case!»
+  case 2:
+    System.out.println("Вт");
+    break;
+  «default:|ако нищо не съвпадне (като else)»
+    System.out.println("?");
+}`,
+q:[{q:'Какво става, ако забравиш <code>break</code>?',o:['грешка при компилация','изпълнява се и следващият case','програмата спира','нищо'],a:1,e:'Fall-through: кодът продължава надолу през следващите case, докато срещне break.'},
+{q:'За какво е <code>default</code>?',o:['първи случай','когато нито един case не съвпада','край на програмата','за деклариране на променлива'],a:1,e:'Като else – хваща всичко, което не е изброено.'}]},
+{t:'for цикъл',s:'Използва се, когато знаеш колко пъти да повториш. Три части в скобите.',w:'java_for_loop.asp',
+c:`for («int i = 0;|1. СТАРТ – изпълнява се веднъж» «i < 5;|2. ПРОВЕРКА – преди всяко завъртане» «i++|3. СЛЕД всяко завъртане: i = i + 1») {
+  System.out.println(i);   «// 0 1 2 3 4|i никога не стига 5, защото 5 < 5 е false»
+}`,
+q:[{q:'Колко пъти се върти <code>for (int i = 0; i < 3; i++)</code>?',o:['2','3','4','безкрайно'],a:1,e:'i е 0, 1, 2 → 3 пъти. При 3 условието пада.'},
+{q:'Колко пъти се върти <code>for (int i = 1; i &lt;= 5; i++)</code>?',o:['4','5','6','1'],a:1,e:'С <code>&lt;=</code> влиза и 5: 1,2,3,4,5 → 5 пъти.'}]},
+{t:'while и do-while',s:'while проверява преди тялото, do-while – след него, така че минава поне веднъж.',w:'java_while_loop.asp',
+c:`int i = 0;
+«while (i < 3)|проверява ПРЕДИ тялото – може да не влезе нито веднъж» {
+  «i++;|без тази промяна цикълът е безкраен!»
+}
+«do {|тялото се изпълнява първо»
+  System.out.println(i);
+} «while (i < 0);|проверка СЛЕД това – минава поне веднъж»`,
+q:[{q:'<code>int i = 10; do { print(i); i++; } while (i &lt; 5);</code> Какво става?',o:['не печата нищо','печата 10 веднъж','печата безкрайно','грешка'],a:1,e:'do-while първо изпълнява тялото, после проверява. Печата 10, после 11 &lt; 5 е false.'},
+{q:'Защо <code>while (i &lt; 3) { }</code> без <code>i++</code> е проблем?',o:['няма проблем','i никога не се променя – безкраен цикъл','синтактична грешка','печата 3 пъти'],a:1,e:'Условието остава вечно true.'}]},
+{t:'Масиви',s:'Масивът пази много стойности от един тип. Индексите започват от 0!',w:'java_arrays.asp',
+c:`int[] a = «new int[3]|празен масив с 3 места – пълни се с нули»;
+int[] b = «{5, 8, 2}|масив направо със стойности»;
+b«[0]|индекс 0 = ПЪРВИЯТ елемент» = 9;
+for (int i = 0; i < b«.length|брой елементи. При масив е БЕЗ скоби!»; i++) {
+  System.out.println(b[i]);
+}
+for («int x : b|за всеки елемент x от b») { }
+a[0] = «read.nextInt()|така се чете масив – по един елемент в цикъл»;`,
+q:[{q:'Масив с 5 елемента. Кой е последният индекс?',o:['5','4','6','0'],a:1,e:'Индексите са 0,1,2,3,4. Последният е <code>length - 1</code>.'},
+{q:'С какво е пълен <code>new int[3]</code>?',o:['с 1','с null','с нули','с боклук'],a:2,e:'Числовите масиви започват със 0.'}]},
+{t:'Двумерни масиви',s:'Таблица с редове и колони. Пълниш и обхождаш с два цикъла един в друг.',w:'java_arrays_multi.asp',
+c:`int[][] m = «new int[2][3]|2 реда и 3 колони»;
+int[][] g = «{ {1,2,3}, {4,5,6} }|всяка вътрешна {} е един ред»;
+«g[1][2]|ред 1, колона 2 → 6. Първо ред, после колона»
+for (int r = 0; r < «g.length|брой РЕДОВЕ»; r++)
+  for (int c = 0; c < «g[r].length|брой КОЛОНИ в реда»; c++)
+    System.out.print(g[r][c] + " ");`,
+q:[{q:'<code>int[][] g = {{1,2,3},{4,5,6}};</code> Колко е <code>g[0][1]</code>?',o:['1','2','4','5'],a:1,e:'Ред 0 е {1,2,3}, колона 1 е числото 2.'},
+{q:'Кое дава броя на редовете на g?',o:['g.length','g[0].length','g.size()','g.rows'],a:0,e:'<code>g.length</code> = редове, <code>g[0].length</code> = колони.'}]},
+{t:'String',s:'Текст с готови методи. Внимание: при String length() е със скоби, при масив length е без.',w:'java_strings.asp',
+c:`String s = "Здравей";
+s«.length()|брой символи → 7»
+s«.charAt(0)|символът на индекс 0 → 'З'»
+s«.substring(2, 5)|от индекс 2 до 5, без 5-ия → „рав“»
+s«.indexOf("а")|къде е първото срещане → 3. Ако го няма → -1»
+s«.contains("рав")|true или false – има ли го вътре»
+s«.equals("x")|сравнява ТЕКСТ. Никога със ==»`,
+q:[{q:'Какво е <code>"Hello".substring(1, 3)</code>?',o:['He','el','ell','ello'],a:1,e:'От индекс 1 до 3 без 3-ия: индекси 1 и 2 → „el“.'},
+{q:'Какво връща <code>indexOf</code>, ако не намери търсеното?',o:['0','null','-1','грешка'],a:2,e:'-1 означава „няма го“.'}]},
+{t:'static методи, void, return',s:'Метод = парче код с име, което викаш многократно. void не връща нищо, иначе пишеш типа и return.',w:'java_methods.asp',
+c:`«public static|static – викаш го директно от main, без обект» «int|какво връща» «sum|име на метода»(«int a, int b|параметри – входът на метода») {
+  «return a + b;|връща резултата и приключва метода»
+}
+public static «void|не връща нищо» hi(String n) {
+  System.out.println("Здрасти " + n);
+}
+// в main:
+int r = sum(2, 3);   «// r = 5|викаш по име и подаваш аргументи»
+hi("Сиси");`,
+q:[{q:'Може ли <code>int x = hi("Сиси");</code> ако hi е void?',o:['да','не – void не връща стойност','само в main','само със static'],a:1,e:'void няма какво да върне и няма как да се запише в променлива.'},
+{q:'Какво е задължително в метод, който не е void?',o:['break','return със стойност','Scanner','private'],a:1,e:'Такъв метод трябва да върне стойност с <code>return</code>.'}]},
+{t:'public / private и друг клас',s:'public се вижда отвсякъде, private – само вътре в същия клас. Метод от друг клас викаш през обект, а static – през името на класа.',w:'java_modifiers.asp',
+c:`class Car {
+  «private|видим само вътре в този клас» int speed;
+  «public|видим отвсякъде» void go() { speed++; }
+  public static int twice(int x) { return x * 2; }
+}
+// в друг клас, напр. в main:
+Car c = «new Car()|създава обект от класа»;
+c«.go()|нестатичен метод – през обекта»;
+int t = «Car.twice(4)|static метод – през името на класа → 8»;`,
+q:[{q:'Къде се вижда <code>private</code> променлива?',o:['навсякъде','само в същия клас','само в main','в същия пакет'],a:1,e:'Private = скрито за другите класове.'},
+{q:'Как викаш static метод <code>twice</code> от клас Car?',o:['new Car().twice','Car.twice(4)','twice.Car(4)','Car->twice(4)'],a:1,e:'Static метод принадлежи на класа, затова <code>Клас.метод()</code>.'}]}
+];
+const traps=['<code>==</code> за текст не работи – ползвай <code>.equals()</code>','Индексите започват от 0, последният е <code>length - 1</code>','<code>7 / 2</code> при int дава 3, не 3.5','След <code>nextInt()</code> един <code>nextLine()</code> чете празен ред','Забравен <code>break</code> в switch и забравено <code>i++</code> в while'];
+const $=s=>document.querySelector(s),app=$('#app');
+let P={};try{P=JSON.parse(localStorage.getItem('jp')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('jp',JSON.stringify(P))}catch(e){}};
+const code=s=>s.replace(/«(.+?)\|(.+?)»/g,'<span class="k" tabindex="0" data-e="$2">$1</span>');
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function quiz(qs,title,key){
+  let i=0,s=0,w=[];const box=document.createElement('div');box.className='quiz';
+  function show(){
+    if(i>=qs.length){
+      if(key!==undefined){P[key]=Math.max(P[key]||0,s===qs.length?2:1);save();}
+      box.innerHTML=`<h3>${title}</h3><div class="res">${s} / ${qs.length}</div><p>${s===qs.length?'Чисто! Тази част е готова.':'Прегледай грешките и опитай пак.'}</p>`+w.map(q=>`<div class="w"><div class="q">${q.q}</div><div class="fb">Верен отговор: <b>${q.o[q.a]}</b><br>${q.e}</div></div>`).join('')+`<div class="nav"><button class="btn g" id="again">Още веднъж</button>${key===undefined?'<a class="btn" href="#home">Към темите</a>':''}</div>`;
+      $('#again').onclick=()=>{i=0;s=0;w=[];if(key===undefined)qs=shuf(ALL).slice(0,15);show();};return;}
+    const q=qs[i];
+    box.innerHTML=`<h3>${title} · ${i+1} от ${qs.length}</h3><p class="q">${q.q}</p>`+q.o.map((o,j)=>`<button class="o" data-j="${j}">${o}</button>`).join('')+'<div class="fb"></div>';
+    box.querySelectorAll('.o').forEach(b=>b.onclick=()=>{
+      if(box.dataset.d==i+'_'+title)return;box.dataset.d=i+'_'+title;const j=+b.dataset.j;
+      box.querySelectorAll('.o')[q.a].classList.add('ok');
+      if(j===q.a)s++;else{b.classList.add('bad');w.push(q);}
+      box.querySelector('.fb').innerHTML=`<b>${j===q.a?'Точно!':'Не точно.'}</b> ${q.e}<div class="nav"><button class="btn" id="nx">${i+1>=qs.length?'Резултат':'Напред'}</button></div>`;
+      $('#nx').onclick=()=>{i++;show();};
+    });
+  }
+  show();return box;
+}
+const ALL=T.flatMap(t=>t.q);
+function home(){
+  const d=T.filter((t,i)=>P[i]===2).length;
+  app.innerHTML=`<h1>Java за контролната</h1><p class="sub">Посочи или натисни подчертана част от кода – излиза обяснение. След всяка тема има 2 въпроса. Разполагаш с 1 час и 10 минути на теста, затова тук всичко е кратко.</p>
+  <div class="bar"><i style="width:${d/T.length*100}%"></i></div><p class="sub" style="margin-top:-12px">Готови теми: ${d} от ${T.length}</p>
+  <a class="btn" href="#test">Мини тест – 15 въпроса от всички теми</a>
+  <div style="margin-top:14px">${T.map((t,i)=>`<a class="row" href="#t-${i}"><span>${t.t}</span>${P[i]===2?'<b>✓</b>':P[i]?'<small>почти</small>':''}</a>`).join('')}</div>
+  <div class="traps"><h3 style="color:var(--ink)">5 капана, на които се хващат всички</h3><ol>${traps.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;
+}
+function topic(i){
+  const t=T[i];
+  app.innerHTML=`<a class="back" href="#home">‹ Всички теми</a><h2>${t.t}</h2><p>${t.s}</p><pre>${code(t.c)}</pre><div id="tip">Натисни или посочи подчертана част от кода.</div><div id="qz"></div>
+  <div class="nav">${i>0?`<a class="btn g" href="#t-${i-1}">‹ Назад</a>`:''}${i<T.length-1?`<a class="btn" href="#t-${i+1}">Напред ›</a>`:'<a class="btn" href="#test">Към мини теста</a>'}</div>
+  <p style="margin-top:16px"><a href="${W+t.w}" target="_blank" rel="noopener">Още по темата в W3Schools</a></p>`;
+  $('#qz').appendChild(quiz(shuf(t.q),'Провери се',i));
+}
+function test(){app.innerHTML='<a class="back" href="#home">‹ Всички теми</a><h2>Мини тест</h2><p class="sub">15 случайни въпроса. Отговаряй бързо, както на контролната.</p><div id="qz"></div>';$('#qz').appendChild(quiz(shuf(ALL).slice(0,15),'Мини тест'));}
+function route(){const h=location.hash.slice(1);window.scrollTo(0,0);if(h==='test')test();else if(/^t-\d+$/.test(h)&&T[+h.slice(2)])topic(+h.slice(2));else home();}
+function tip(e){const k=e.target.closest&&e.target.closest('.k');if(!k)return;document.querySelectorAll('.k.on').forEach(x=>x.classList.remove('on'));k.classList.add('on');const t=$('#tip');if(t)t.textContent=k.dataset.e;}
+document.addEventListener('click',tip);document.addEventListener('mouseover',tip);document.addEventListener('focusin',tip);
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
